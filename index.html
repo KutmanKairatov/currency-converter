@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Конвертер валют</title>
+  <link rel="stylesheet" href="normalize.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <h1>Конвертер валют</h1>
+
+    <!-- 1. Конвертация -->
+    <form id="converter-form">
+      <div class="row">
+        <label for="amount">Сумма</label>
+        <input type="number" id="amount" min="0" step="0.01" value="100" required />
+      </div>
+
+      <div class="row inline">
+        <div class="field">
+          <label for="from">Из</label>
+          <div class="select-star">
+            <select id="from"></select>
+            <button type="button" class="star" id="star-from" title="В избранное" aria-label="Добавить валюту «Из» в избранное">☆</button>
+          </div>
+        </div>
+
+        <button type="button" id="swap" title="Поменять местами">⇄</button>
+
+        <div class="field">
+          <label for="to">В</label>
+          <div class="select-star">
+            <select id="to"></select>
+            <button type="button" class="star" id="star-to" title="В избранное" aria-label="Добавить валюту «В» в избранное">☆</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn">Конвертировать</button>
+    </form>
+
+    <div id="result" class="result">Введите данные и нажмите «Конвертировать»</div>
+    <div id="rate-info" class="rate-info"></div>
+    <div id="error" class="error hidden"></div>
+
+    <!-- 4. Избранные валюты -->
+    <section class="panel">
+      <h2>★ Избранные валюты</h2>
+      <div id="favorites" class="chips"></div>
+    </section>
+
+    <!-- 5. Сравнение валют -->
+    <section class="panel">
+      <h2>Сравнение валют</h2>
+      <p class="hint">Отметьте валюты: сумма из поля «Сумма» в валюте «Из» будет переведена во все сразу.</p>
+      <div id="compare-chips" class="chips"></div>
+      <button type="button" id="compare-btn" class="btn small">Сравнить</button>
+      <table id="compare-table" class="table hidden">
+        <thead><tr><th>Валюта</th><th>Сумма</th><th>Курс</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- 6. График курса -->
+    <section class="panel">
+      <h2>График курса</h2>
+      <div class="tabs">
+        <button type="button" class="tab active" data-days="7">7 дней</button>
+        <button type="button" class="tab" data-days="30">30 дней</button>
+      </div>
+      <canvas id="chart" width="440" height="220"></canvas>
+      <div id="chart-info" class="hint"></div>
+    </section>
+
+    <!-- 3. История конвертаций -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>История конвертаций</h2>
+        <button type="button" id="clear-history" class="link">Очистить всё</button>
+      </div>
+      <ul id="history" class="history"></ul>
+    </section>
+
+    <footer>
+      <small>Курсы: open.er-api.com · история: currency-api (jsDelivr)</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
