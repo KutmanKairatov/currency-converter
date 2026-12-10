@@ -18,7 +18,6 @@
 
 - Website: https://kutmankairatov.github.io/currency-converter/
 - Figma: https://www.figma.com/design/EZ2G5IaQCu4CpQnZVeyEhc/Currency-Converter
-- Figma (prototype): https://www.figma.com/proto/EZ2G5IaQCu4CpQnZVeyEhc/Currency-Converter
 - Presentation: https://kutmankairatov.github.io/currency-converter/presentation.pdf
 
 ## QR-коды
