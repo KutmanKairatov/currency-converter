@@ -353,12 +353,12 @@ function renderChart(points) {
   ctx.fillText(points[0].date.slice(5), padL, H - 8);
   ctx.fillText(points[points.length - 1].date.slice(5), W - padR - 10, H - 8);
 
-  ctx.strokeStyle = "#38bdf8";
+  ctx.strokeStyle = "#34d399";
   ctx.lineWidth = 2;
   ctx.beginPath();
   points.forEach((p, i) => (i ? ctx.lineTo(x(i), y(p.value)) : ctx.moveTo(x(i), y(p.value))));
   ctx.stroke();
-  ctx.fillStyle = "#22c55e";
+  ctx.fillStyle = "#bef264";
   points.forEach((p, i) => { ctx.beginPath(); ctx.arc(x(i), y(p.value), 2.5, 0, Math.PI * 2); ctx.fill(); });
 }
 
